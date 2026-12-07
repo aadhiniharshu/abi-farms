@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Abi Farms</title>
+  <meta name="description" content="Review your cart, choose delivery or pickup and pay by UPI or cash.">
+  <meta name="theme-color" content="#1f5135">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+Tamil:wght@400;600;800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== HEADER (sticky) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.webp" class="brand-logo" alt="Abi Farms" width="600" height="451">
+      </a>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#visit">Visit Farm</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="track.html">My Orders</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">தமிழ்</button>
+        <a href="cart.html" class="cart-link" aria-label="Cart">🛒<span class="cart-count" hidden>0</span></a>
+        <button id="signinBtn" class="btn btn-cta" type="button">Sign in</button>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Your cart</h1>
+        <p>Check your items, choose delivery or pickup, and pay.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- shown when the cart is empty -->
+      <div id="emptyCart" class="empty-state" hidden>
+        <div class="big">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p class="muted">Fresh milk is waiting for you.</p>
+        <a href="products.html" class="btn btn-cta btn-lg">Shop now</a>
+      </div>
+
+      <div id="checkoutArea" class="checkout-grid">
+        <div>
+          <div class="panel">
+            <h2>1. Your items</h2>
+            <div id="cartItems"></div>
+          </div>
+
+          <form id="checkoutForm" novalidate>
+            <div class="panel">
+              <h2>2. How would you like it?</h2>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="mode" value="delivery" checked><span><strong>🛵 Home delivery</strong><small>We bring it to your door</small></span></label>
+                <label class="choice"><input type="radio" name="mode" value="pickup"><span><strong>🏡 Pick up at farm</strong><small>Collect it yourself — no delivery fee</small></span></label>
+              </div>
+
+              <div class="form-grid">
+                <label>Name<input name="cname" autocomplete="name" placeholder="Your name"></label>
+                <label>Contact number
+                  <div class="phone-input"><span>+91</span><input name="cphone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div>
+                </label>
+              </div>
+
+              <div id="deliveryFields">
+                <label class="full" style="display:block;margin-top:14px">Delivery address<textarea name="caddress" rows="2" placeholder="House no, street, landmark, area"></textarea></label>
+                <p style="margin:14px 0 0"><strong>Pin your location</strong> <span class="muted">— tap on the map or drag the 🏠 marker</span></p>
+                <div id="pickMap" class="map-box"></div>
+                <div class="map-tools">
+                  <button type="button" class="btn btn-outline" id="useLocation">📍 Use my current location</button>
+                  <span id="pinText" class="muted">No location pinned yet</span>
+                </div>
+                <label style="display:block;margin-top:14px">Delivery time
+                  <select name="slot">
+                    <option>Today, as soon as possible</option>
+                    <option>Tomorrow morning (5:30 – 8:30 AM)</option>
+                    <option>Tomorrow evening (4:30 – 7:00 PM)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div id="pickupFields" hidden>
+                <p style="margin-top:14px">📍 <strong>Farm address</strong>: <span id="farmAddr"></span> · <a id="farmDirections" target="_blank" rel="noopener">Get directions</a></p>
+                <label>Pickup time
+                  <select name="pickupSlot">
+                    <option>Today, in 20 minutes</option>
+                    <option>Tomorrow morning (6:00 – 9:00 AM)</option>
+                    <option>Tomorrow evening (4:00 – 7:00 PM)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>3. Payment</h2>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="pay" value="upi" checked><span><strong>📱 UPI</strong><small>GPay, PhonePe, Paytm, BHIM</small></span></label>
+                <label class="choice"><input type="radio" name="pay" value="cash"><span><strong>💵 <span id="codLabel">Cash on delivery</span></strong><small>Pay when you receive it</small></span></label>
+              </div>
+              <div id="upiBox" class="upi-box">
+                <p style="margin:0"><span>Amount</span>: <strong id="upiAmount">₹0</strong> · <span>UPI ID</span>: <strong id="upiId"></strong></p>
+                <div class="upi-apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div>
+                <button type="button" class="btn btn-green" id="upiPayBtn">Pay with UPI app</button>
+                <label style="display:block;margin-top:12px">UPI transaction ID <span class="muted">(optional, after paying)</span><input name="upiRef" placeholder="e.g. 4123 5678 9012"></label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- order summary (sticky on laptop) -->
+        <aside class="panel summary">
+          <h2>Order summary</h2>
+          <div class="sum-row"><span>Items</span><span id="sumSubtotal">₹0</span></div>
+          <div class="sum-row"><span>Delivery</span><span id="sumDelivery">₹0</span></div>
+          <p id="freeHint"></p>
+          <div class="sum-row total"><span>Total</span><span id="sumTotal">₹0</span></div>
+          <p id="checkoutError" class="form-error" hidden></p>
+          <button type="button" class="btn btn-cta btn-block btn-lg" id="placeOrderBtn">Place order</button>
+          <p class="secure-note">🔒 We only use your number and address to deliver your order.</p>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><img src="images/logo.webp" alt="Abi Farms" width="600" height="451"></div>
+        <p>Fresh A1 &amp; A2 milk, curd, ghee, butter and farm products from our own cows — fed only on greens grown on our farm.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="products.html">Order milk</a></li>
+          <li><a href="products.html#special">Seempal special</a></li>
+          <li><a href="about.html#visit">Book a farm visit</a></li>
+          <li><a href="reviews.html">Customer reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📞 <a class="farm-phone" href="#">phone</a></li>
+          <li>💬 <a class="farm-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li>📍 <span class="farm-address"></span></li>
+          <li>🕕 <span class="farm-hours"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <span class="year"></span> Abi Farms. Made with care for our customers and our cows.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

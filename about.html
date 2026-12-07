@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Farm Visit — Abi Farms</title>
+  <meta name="description" content="Meet our 200+ cows, see what they eat and book a visit to Abi Farms.">
+  <meta name="theme-color" content="#1f5135">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+Tamil:wght@400;600;800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== HEADER (sticky) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.webp" class="brand-logo" alt="Abi Farms" width="600" height="451">
+      </a>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="about.html#visit">Visit Farm</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="track.html">My Orders</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">தமிழ்</button>
+        <a href="cart.html" class="cart-link" aria-label="Cart">🛒<span class="cart-count" hidden>0</span></a>
+        <button id="signinBtn" class="btn btn-cta" type="button">Sign in</button>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding:70px 0 120px">
+      <div class="container">
+        <span class="eyebrow" style="color:#cfe9b0">About us</span>
+        <h1>A family farm that treats its cows like family</h1>
+        <p class="lead">Abi Farms is run by Mr. Vinod and his family. We started with a few cows and today care for more than 200 — including native Kangayam cows, one of Tamil Nadu's proudest breeds.</p>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 360 90 1080 -10 1440 40 L1440 70 L0 70 Z" fill="#fff8ec"/></svg>
+    </section>
+
+    <!-- ===== STATS (numbers to confirm with the owner) ===== -->
+    <div class="container stats">
+      <div class="stat"><strong>200+</strong>Cows</div>
+      <div class="stat"><strong>60+</strong>Calves</div>
+      <div class="stat"><strong>10</strong>Acres of fodder</div>
+      <div class="stat"><strong>250 L</strong>Milk every day</div>
+    </div>
+
+    <!-- ===== KANGAYAM / A2 ===== -->
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <span class="eyebrow">Our native breed</span>
+          <h2>Why Kangayam cows?</h2>
+          <p>Kangayam (காங்கேயம்) is a native cattle breed from the Kangayam area of Tiruppur district, Tamil Nadu. They are strong, heat-tolerant and well suited to our climate.</p>
+          <p>Milk from native Indian breeds like Kangayam contains only the A2 type of beta-casein protein. Milk from most crossbred and Jersey cows contains a mix of A1 and A2. Many families prefer A2 milk, so we offer both — you choose.</p>
+          <a href="products.html#milk" class="btn btn-cta">Order A2 milk</a>
+        </div>
+        <div class="card">
+          <h3>A1 vs A2 at a glance</h3>
+          <table class="nutri">
+            <tr><th></th><th>A2 milk</th><th>A1 milk</th></tr>
+            <tr><td>From</td><td>Native Kangayam cows</td><td>Crossbred cows</td></tr>
+            <tr><td>Protein type</td><td>A2 beta-casein only</td><td>A1 + A2 beta-casein</td></tr>
+            <tr><td>Quantity per cow</td><td>Lower</td><td>Higher</td></tr>
+            <tr><td>Price</td><td>Premium</td><td>Everyday</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEED ===== -->
+    <section class="section alt">
+      <div class="container grid-2">
+        <div>
+          <span class="eyebrow">What our cows eat</span>
+          <h2>Only greens from our own farm</h2>
+          <p class="muted">Good milk starts with good food. Our cows eat fodder we grow ourselves, so we know exactly what goes into every litre.</p>
+          <ul class="feed-list">
+            <li><span>🌱</span><div><strong>Green fodder</strong><br><span class="muted">Napier grass, maize fodder and agathi leaves grown on our farm.</span></div></li>
+            <li><span>🌾</span><div><strong>Dry fodder</strong><br><span class="muted">Paddy straw and dried grass for fibre.</span></div></li>
+            <li><span>🥣</span><div><strong>Concentrate feed</strong><br><span class="muted">BIS-certified (Type I) cattle feed with cotton-seed, groundnut cake and bran.</span></div></li>
+            <li><span>🧂</span><div><strong>Mineral mixture</strong><br><span class="muted">For strong bones and healthy calves.</span></div></li>
+            <li><span>💧</span><div><strong>Clean water</strong><br><span class="muted">Fresh borewell water, available all day.</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Nutrition in our milk <small class="muted">(per 100 ml, approx.)</small></h3>
+          <table class="nutri">
+            <tr><th>Nutrient</th><th>Full cream</th><th>Toned</th><th>Low fat</th></tr>
+            <tr><td>Energy</td><td>~70 kcal</td><td>~58 kcal</td><td>~45 kcal</td></tr>
+            <tr><td>Fat</td><td>~5 g</td><td>~3 g</td><td>~1.5 g</td></tr>
+            <tr><td>Protein</td><td>~3.3 g</td><td>~3.2 g</td><td>~3.2 g</td></tr>
+            <tr><td>Carbohydrate (lactose)</td><td>~4.8 g</td><td>~4.8 g</td><td>~4.8 g</td></tr>
+            <tr><td>Calcium</td><td>~120 mg</td><td>~120 mg</td><td>~120 mg</td></tr>
+          </table>
+          <p class="muted" style="font-size:.85rem;margin-top:8px">Values are typical for cow milk and vary slightly with season and feed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">From cow to cup</span>
+          <h2>How your milk is handled</h2>
+        </div>
+        <div class="process">
+          <div class="card"><div class="icon">🐄</div><h3>Milking</h3><p class="muted">Clean udders, clean hands, every time.</p></div>
+          <div class="card"><div class="icon">🧺</div><h3>Filtering</h3><p class="muted">Filtered through clean mesh cloth.</p></div>
+          <div class="card"><div class="icon">❄️</div><h3>Chilling</h3><p class="muted">Cooled quickly to keep it fresh.</p></div>
+          <div class="card"><div class="icon">🍼</div><h3>Packing</h3><p class="muted">Sealed in clean bottles and pouches.</p></div>
+          <div class="card"><div class="icon">🛵</div><h3>Delivery</h3><p class="muted">At your door within hours.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY =====
+         To add real photos: put them in images/gallery/ and replace
+         <span class="ph">🐄</span>  with  <img src="images/gallery/cows.jpg" alt="Our cows grazing">  -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Gallery</span>
+          <h2>Life on our farm</h2>
+        </div>
+        <div class="gallery">
+          <figure><span class="ph">🐄</span><figcaption>Our Kangayam cows</figcaption></figure>
+          <figure><span class="ph">🐮</span><figcaption>Calves in their shed</figcaption></figure>
+          <figure><span class="ph">🌿</span><figcaption>Our fodder fields</figcaption></figure>
+          <figure><span class="ph">🏠</span><figcaption>Clean, airy cattle shed</figcaption></figure>
+          <figure><span class="ph">🥛</span><figcaption>Morning milking</figcaption></figure>
+          <figure><span class="ph">🧈</span><figcaption>Making ghee the traditional way</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VISIT + MAP ===== -->
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Come and see</span>
+          <h2>Book a farm visit</h2>
+          <p class="muted">Spend 1–2 hours with us. Meet the cows, see the milking and packing, and walk through our fodder fields. We have nothing to hide.</p>
+        </div>
+        <div class="visit-grid">
+          <form class="panel" id="visitForm" novalidate style="margin:0">
+            <div class="form-grid">
+              <label>Your name<input name="vname" placeholder="Your name"></label>
+              <label>Mobile number<div class="phone-input"><span>+91</span><input name="vphone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div></label>
+              <label>Date<input type="date" name="vdate"></label>
+              <label>Time slot
+                <select name="vslot">
+                  <option>Morning 6:00 – 8:00 AM (see milking)</option>
+                  <option>Morning 9:00 – 11:00 AM</option>
+                  <option>Evening 4:00 – 6:00 PM (see milking)</option>
+                </select>
+              </label>
+              <label class="full">Number of visitors
+                <select name="vpeople">
+                  <option>1 person</option><option>2 people</option><option>3–5 people</option><option>6–10 people</option><option>School / group (10+)</option>
+                </select>
+              </label>
+            </div>
+            <p class="form-error" hidden></p>
+            <button class="btn btn-cta btn-block btn-lg" type="submit" style="margin-top:16px">Book my visit</button>
+            <p class="muted" style="font-size:.85rem;margin:10px 0 0">Visits are free. Closed on Mondays.</p>
+            <div id="visitDone" class="success" hidden></div>
+          </form>
+          <div>
+            <div id="farmMap"></div>
+            <p style="margin-top:12px">📍 <span class="farm-address"></span> · <a id="directionsLink" target="_blank" rel="noopener">Get directions</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><img src="images/logo.webp" alt="Abi Farms" width="600" height="451"></div>
+        <p>Fresh A1 &amp; A2 milk, curd, ghee, butter and farm products from our own cows — fed only on greens grown on our farm.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="products.html">Order milk</a></li>
+          <li><a href="products.html#special">Seempal special</a></li>
+          <li><a href="about.html#visit">Book a farm visit</a></li>
+          <li><a href="reviews.html">Customer reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📞 <a class="farm-phone" href="#">phone</a></li>
+          <li>💬 <a class="farm-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li>📍 <span class="farm-address"></span></li>
+          <li>🕕 <span class="farm-hours"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <span class="year"></span> Abi Farms. Made with care for our customers and our cows.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/visit.js"></script>
+</body>
+</html>
