@@ -11,11 +11,11 @@ const FARM = {
   phone: "+91 72008 97764",
   whatsapp: "917200897764",          // number without + for WhatsApp link
   upiId: "",                         // TODO: put the real UPI ID here, e.g. "7200897764@okaxis" (empty = UPI button hidden)
-  address: "Poorandampalayam, Sulur Taluk, Coimbatore District, Tamil Nadu 641669",
+  address: "Poorandampalayam Post, Opp. Transformer, Parayan Kadu, Pachapalayam, Kurumbapalayam, S.S. Kulam, Tamil Nadu 641107",
   mapsLink: "https://maps.app.goo.gl/ips8h7N4PQmXZC988", // Google Maps link to the farm (used for "Get directions")
-  lat: 11.0168,                      // CONFIRM: farm latitude  (long-press the farm in Google Maps to see it)
-  lng: 76.9558,                      // CONFIRM: farm longitude
-  addressTa: "பூரண்டாம்பாளையம், சூலூர் வட்டம், கோயம்புத்தூர் மாவட்டம், தமிழ்நாடு 641669", // CONFIRM Tamil spelling of the village
+  lat: 11.1046,                      // Kurumbapalayam village centre (approx.) — for the exact farm, long-press it in Google Maps and paste here
+  lng: 77.0293,
+  addressTa: "பூரண்டாம்பாளையம் அஞ்சல், டிரான்ஸ்பார்மர் எதிரில், பறையன் காடு, பச்சபாளையம், குரும்பபாளையம், எஸ்.எஸ்.குளம், தமிழ்நாடு 641107", // check Tamil spelling
   hours: "Deliveries 5:30–8:30 AM & 4:30–7:00 PM",
   hoursTa: "டெலிவரி நேரம்: காலை 5:30–8:30 & மாலை 4:30–7:00",
 

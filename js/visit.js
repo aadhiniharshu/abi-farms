@@ -2,7 +2,43 @@
    visit.js — About page: farm map + book a farm visit
    ========================================================= */
 
+/* photo gallery: tap a photo to see it big (arrows / swipe to move) */
+function initLightbox() {
+  const figs = $$("#gallery figure");
+  if (!figs.length) return;
+  const box = document.createElement("div");
+  box.className = "lightbox"; box.hidden = true;
+  box.innerHTML = `<button type="button" class="lb-close" aria-label="Close">&times;</button>
+    <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button type="button" class="lb-next" aria-label="Next photo">›</button>`;
+  document.body.appendChild(box);
+  let i = 0;
+  const show = n => {
+    i = (n + figs.length) % figs.length;
+    const img = $("img", figs[i]);
+    $("img", box).src = img.src; $("img", box).alt = img.alt;
+    $("figcaption", box).textContent = $("figcaption", figs[i]).textContent;
+    box.hidden = false;
+  };
+  figs.forEach((f, n) => { f.tabIndex = 0; f.addEventListener("click", () => show(n)); f.addEventListener("keydown", e => { if (e.key === "Enter") show(n); }); });
+  $(".lb-close", box).onclick = () => box.hidden = true;
+  $(".lb-prev", box).onclick = e => { e.stopPropagation(); show(i - 1); };
+  $(".lb-next", box).onclick = e => { e.stopPropagation(); show(i + 1); };
+  box.addEventListener("click", e => { if (e.target === box) box.hidden = true; });
+  document.addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") box.hidden = true;
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+  let x0 = null;
+  box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initLightbox();
   // farm location map
   if (typeof L !== "undefined" && $("#farmMap")) {
     const m = L.map("farmMap", { scrollWheelZoom: false }).setView([FARM.lat, FARM.lng], 13);
